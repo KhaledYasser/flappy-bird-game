@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird Game Screenshot</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        canvas {
+            border: 3px solid #333;
+            border-radius: 10px;
+            background: #87CEEB;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 10px auto;
+        }
+        .instructions {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #555;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flappy Bird Clone</h1>
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div class="instructions">
+            <p>Click or press Space to flap!</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Draw a demo scene
+        function drawDemo() {
+            // Sky
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Score
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 20px Arial';
+            ctx.fillText('Score: 5', 10, 30);
+
+            // Pipes
+            ctx.fillStyle = '#2ECC71';
+            ctx.fillRect(150, 0, 60, 180);
+            ctx.fillRect(150, 300, 60, 300);
+
+            ctx.fillRect(300, 0, 60, 120);
+            ctx.fillRect(300, 240, 60, 360);
+
+            // Bird
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(80, 150, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FF6B6B';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Eye
+            ctx.fillStyle = '#000';
+            ctx.beginPath();
+            ctx.arc(85, 148, 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        drawDemo();
+    </script>
+</body>
+</html>
